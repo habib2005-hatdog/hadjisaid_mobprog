@@ -1,5 +1,12 @@
 # hadjisaid_mobprog
 
+## Lab Activity 2a: Discussion
+
+I used `ListView.builder` to display the posts and notifications efficiently.
+Reusable widgets keep list items consistent. I also used a selected index to
+keep the navigation and page content in sync. The posts and notifications use
+sample data.
+
 ## Lab Activity 3: Discussion
 
 The profile screen is integrated into the app's existing `PageView` and bottom
