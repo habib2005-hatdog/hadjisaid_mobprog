@@ -1,30 +1,36 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hadjisaid_mobprog/constant.dart';
+import 'package:hadjisaid_mobprog/widgets/custom_image.dart';
 import 'package:hadjisaid_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int? numOfLikes;
   final bool? hasImage;
+  final String? avatarImage;
+  final String? postImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.numOfLikes,
     this.hasImage,
+    this.avatarImage,
+    this.postImage,
   });
 
   @override
   Widget build(BuildContext context) {
+    final postImagePath =
+        postImage ?? (hasImage == true ? 'assets/images/mamacoco.png' : null);
     final screenUtilSp = ScreenUtil().setSp(10);
     final screenUtilWidth = ScreenUtil().setWidth(10);
-    final screenUtilFontUserNameSize =
-        ScreenUtil().setSp(15);
+    final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
     final screenUtilIconSize = ScreenUtil().setSp(15);
 
     return Card(
@@ -37,7 +43,16 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const Icon(Icons.person),
+                CircleAvatar(
+                  radius: ScreenUtil().setWidth(18),
+                  child: ClipOval(
+                    child: CustomImage(
+                      imagePath: avatarImage,
+                      width: ScreenUtil().setWidth(36),
+                      height: ScreenUtil().setWidth(36),
+                    ),
+                  ),
+                ),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,19 +64,15 @@ class NewsfeedCard extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
-                      mainAxisAlignment:
-                          MainAxisAlignment.start,
-                      crossAxisAlignment:
-                          CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CustomText(
                           text: date,
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
-                        SizedBox(
-                          width: ScreenUtil().setWidth(3),
-                        ),
+                        SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
                           color: Colors.grey,
@@ -76,9 +87,7 @@ class NewsfeedCard extends StatelessWidget {
               ],
             ),
 
-            SizedBox(
-              height: ScreenUtil().setHeight(5),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(5)),
 
             CustomText(
               text: postContent,
@@ -86,28 +95,22 @@ class NewsfeedCard extends StatelessWidget {
               color: Colors.black,
             ),
 
-            SizedBox(
-              height: ScreenUtil().setHeight(5),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(5)),
 
-            hasImage == true
-                ? const Image(
-                    image: AssetImage(
-                      'assets/images/mamacoco.png',
-                    ),
+            postImagePath != null
+                ? CustomImage(
+                    imagePath: postImagePath,
+                    width: double.infinity,
+                    fallbackIcon: Icons.image_not_supported,
                   )
                 : const SizedBox.shrink(),
 
             Row(
-              mainAxisAlignment:
-                  MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(
-                    Icons.thumb_up,
-                    color: fbPrimary,
-                  ),
+                  icon: const Icon(Icons.thumb_up, color: fbPrimary),
                   label: CustomText(
                     text: numOfLikes.toString(),
                     fontSize: ScreenUtil().setSp(12),
@@ -123,10 +126,7 @@ class NewsfeedCard extends StatelessWidget {
 
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(
-                    Icons.redo,
-                    color: fbDarkPrimary,
-                  ),
+                  icon: const Icon(Icons.redo, color: fbDarkPrimary),
                   label: CustomText(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
@@ -139,9 +139,7 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               children: [
                 const Icon(Icons.person),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
                   padding: EdgeInsets.fromLTRB(
                     ScreenUtil().setWidth(10),
@@ -155,9 +153,7 @@ class NewsfeedCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
                     borderRadius: BorderRadius.all(
-                      Radius.circular(
-                        ScreenUtil().setSp(10),
-                      ),
+                      Radius.circular(ScreenUtil().setSp(10)),
                     ),
                   ),
                   child: CustomText(
@@ -169,9 +165,7 @@ class NewsfeedCard extends StatelessWidget {
               ],
             ),
 
-            SizedBox(
-              height: ScreenUtil().setHeight(10),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(10)),
 
             CustomText(
               text: 'View all comments',

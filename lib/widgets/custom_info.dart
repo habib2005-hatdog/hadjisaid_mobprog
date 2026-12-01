@@ -1,52 +1,62 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hadjisaid_mobprog/widgets/custom_image.dart';
 import 'package:hadjisaid_mobprog/widgets/custom_text.dart';
+import 'package:material_ui/material_ui.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? avatarImage;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Padding(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.person),
-          SizedBox(width: ScreenUtil().setSp(10)),
+          CircleAvatar(
+            child: ClipOval(
+              child: CustomImage(
+                imagePath: avatarImage,
+                width: ScreenUtil().setWidth(40),
+                height: ScreenUtil().setWidth(40),
+              ),
+            ),
+          ),
+          SizedBox(width: ScreenUtil().setWidth(10)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomText(
                   text: name,
-                  fontSize: ScreenUtil().setSp(20),
+                  fontSize: ScreenUtil().setSp(16),
                   color: Colors.black,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
                 CustomText(
-                  text: 'Post: $post',
-                  fontSize: ScreenUtil().setSp(13),
+                  text: post,
+                  fontSize: ScreenUtil().setSp(14),
                   color: Colors.black,
                 ),
                 CustomText(
                   text: description,
                   fontSize: ScreenUtil().setSp(12),
-                  color: Colors.black,
-                  fontStyle: FontStyle.italic,
+                  color: Colors.black54,
                 ),
               ],
             ),
           ),
-          const Icon(Icons.more_horiz),
         ],
       ),
     );

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:hadjisaid_mobprog/widgets/newsfeed_card.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:hadjisaid_mobprog/widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -13,6 +13,7 @@ class NewsfeedScreen extends StatelessWidget {
         'date': '2 hours ago',
         'likes': 10,
         'image': false,
+        'avatarImage': 'https://api.dicebear.com/9.x/avataaars/png?seed=Clairo',
       },
       {
         'name': 'The 1975',
@@ -20,13 +21,15 @@ class NewsfeedScreen extends StatelessWidget {
         'date': 'December 1, 2023',
         'likes': 3000,
         'image': true,
+        'avatarImage': 'assets/images/mamacoco.png',
       },
       {
         'name': 'Ica Gibbs',
-        'content':  'where to buy mangga',
+        'content': 'where to buy mangga',
         'date': 'October 11',
         'likes': 100,
         'image': false,
+        'avatarImage': '',
       },
       {
         'name': 'Habib Hadjisaid',
@@ -84,12 +87,13 @@ class NewsfeedScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final post = posts[index];
 
-        return NewsfeedCard(
+        return PostCard(
           userName: post['name'],
           postContent: post['content'],
           date: post['date'],
           numOfLikes: post['likes'],
           hasImage: post['image'],
+          avatarImage: post['avatarImage'],
         );
       },
     );

@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hadjisaid_mobprog/widgets/notification.dart';
+import 'package:hadjisaid_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 
   @override
-  State<NotificationScreen> createState() =>
-      _NotificationScreenState();
+  State<NotificationScreen> createState() => _NotificationScreenState();
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
@@ -16,16 +15,19 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'name': 'Sample Name 1',
       'post': 'Sample Post 1',
       'description': 'Sample description 1',
+      'avatarImage': 'https://api.dicebear.com/9.x/avataaars/png?seed=Sample1',
     },
     {
       'name': 'Sample Name 2',
       'post': 'Sample Post 2',
       'description': 'Sample description 2',
+      'avatarImage': 'assets/images/mamacoco.png',
     },
     {
       'name': 'Sample Name 3',
       'post': 'Sample Post 3',
       'description': 'Sample description 3',
+      'avatarImage': '',
     },
     {
       'name': 'Sample Name 4',
@@ -126,10 +128,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
           return Column(
             children: [
-              NotificationWidget(
+              CustomInfo(
                 name: notification['name']!,
                 post: notification['post']!,
                 description: notification['description']!,
+                avatarImage: notification['avatarImage'],
               ),
               const Divider(),
             ],

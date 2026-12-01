@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hadjisaid_mobprog/constant.dart';
 import 'package:hadjisaid_mobprog/screens/newsfeed_screen.dart';
 import 'package:hadjisaid_mobprog/screens/notification_screen.dart';
+import 'package:hadjisaid_mobprog/screens/profile_screen.dart';
 import 'package:hadjisaid_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,7 +31,11 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: _selectedIndex == 0 ? 'Facebook' : 'Notifications',
+          text: switch (_selectedIndex) {
+            0 => 'Facebook',
+            1 => 'Notifications',
+            _ => 'Ed Sheeran',
+          },
           fontSize: ScreenUtil().setSp(25),
           color: _selectedIndex == 0 ? fbPrimary : Colors.black,
           fontWeight: FontWeight.w700,
@@ -47,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const [
           NewsfeedScreen(),
           NotificationScreen(),
+          ProfileScreen(),
         ],
       ),
 
@@ -63,14 +69,12 @@ class _HomeScreenState extends State<HomeScreen> {
           _pageController.jumpToPage(index);
         },
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );
